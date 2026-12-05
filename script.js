@@ -1,65 +1,56 @@
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
+// Smooth scrolling for in-page links is handled in CSS (html { scroll-behavior: smooth })
+// so the URL hash still updates and links work without JavaScript.
 
-// Recipe filtering functionality
-const filterButtons = document.querySelectorAll('.filter-btn');
+// Recipe filtering: build one button per category actually used by a recipe card,
+// so the page never offers a filter that shows nothing.
+const filterBar = document.querySelector('.recipe-filters');
 const recipeCards = document.querySelectorAll('.recipe-card');
 
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        // Remove active class from all buttons
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        // Add active class to clicked button
-        button.classList.add('active');
-        
-        const filterValue = button.getAttribute('data-filter');
-        
-        recipeCards.forEach(card => {
-            if (filterValue === 'all') {
-                card.style.display = 'block';
-                // Fade in animation
-                card.style.opacity = '0';
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                }, 10);
-            } else {
-                const category = card.getAttribute('data-category');
-                if (category === filterValue) {
-                    card.style.display = 'block';
-                    card.style.opacity = '0';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                    }, 10);
-                } else {
-                    card.style.display = 'none';
-                }
-            }
-        });
-    });
-});
+if (filterBar && recipeCards.length) {
+    const categories = [...new Set(
+        [...recipeCards].map(card => card.dataset.category).filter(Boolean)
+    )];
 
-// Add smooth transitions for recipe cards
-recipeCards.forEach(card => {
-    card.style.transition = 'opacity 0.3s ease';
-});
-
-// Navbar background on scroll (optional enhancement)
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+    if (categories.length < 2) {
+        // Filtering a single category is pointless; hide the bar.
+        filterBar.hidden = true;
     } else {
-        navbar.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+        const makeButton = (value, label) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'filter-btn';
+            button.dataset.filter = value;
+            button.textContent = label;
+            button.setAttribute('aria-pressed', 'false');
+            filterBar.appendChild(button);
+            return button;
+        };
+
+        const buttons = [
+            makeButton('all', 'All'),
+            ...categories.map(c => makeButton(c, c.charAt(0).toUpperCase() + c.slice(1))),
+        ];
+
+        const applyFilter = value => {
+            buttons.forEach(btn => {
+                const active = btn.dataset.filter === value;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+            recipeCards.forEach(card => {
+                card.hidden = value !== 'all' && card.dataset.category !== value;
+            });
+        };
+
+        buttons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        applyFilter('all');
     }
-});
+}
+
+// Slightly stronger navbar shadow once the page is scrolled
+const navbar = document.querySelector('.navbar');
+if (navbar) {
+    const updateNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
+}

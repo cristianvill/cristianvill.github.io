@@ -3,24 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cooking - Cristian</title>
+    <title>Cooking - Cristian Villatoro</title>
+    <meta name="description" content="Recipes and kitchen notes from Cristian Villatoro: from cocina humilde to cucina povera.">
+    <link rel="canonical" href="https://cristianvill.github.io/cooking.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Somewhere between cocina humilde and cucina povera">
+    <meta property="og:description" content="Recipes and kitchen notes from Cristian Villatoro.">
+    <meta property="og:url" content="https://cristianvill.github.io/cooking.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="cooking-page">
-    <nav class="navbar cooking-nav">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="navbar cooking-nav" aria-label="Main">
         <div class="nav-container">
             <div class="nav-brand"><a href="index.html">← Back to Main Site</a></div>
             <ul class="nav-menu">
                 <li><a href="#recipes">Recipes</a></li>
-                <li><a href="#musings">Food Musings</a></li>
+                <!-- <li><a href="#musings">Food Musings</a></li> -->
             </ul>
         </div>
     </nav>
 
+    <main id="main">
     <section class="cooking-hero">
         <div class="container">
-            <h1>From Cocina Humilde to Cucina Povera</h1>
-            <p class="cooking-intro">Where math meets mise en place. The best debugging happens away from the computer—preferably with a knife and cutting board.</p>
+            <h1>Somewhere between <span lang="es">cocina humilde</span> and <span lang="it">cucina povera</span></h1>
+            <p class="cooking-intro">The best ideas tend to show up away from the computer, usually at the cutting board or the stove.</p>
         </div>
     </section>
 
@@ -28,26 +38,22 @@
         <div class="container">
             <h2>Recipes</h2>
             
-            <div class="recipe-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="breakfast">Breakfast</button>
-                <button class="filter-btn" data-filter="dinner">Dinner</button>
-                <button class="filter-btn" data-filter="sides">Sides</button>
-                <button class="filter-btn" data-filter="snacks">Snacks</button>
-            </div>
+            <!-- Filters are built by script.js from the categories the cards use,
+                 so a button only appears once there is a recipe for it. -->
+            <div class="recipe-filters" role="group" aria-label="Filter recipes"></div>
 
             <div class="recipe-grid">
                 <!-- Recipe Card 1 -->
                 <div class="recipe-card" data-category="dinner">
-                    <div class="recipe-image">
-                        <img src="risotto.jpg" alt="Risotto ai Funghi">
-                    </div>
+                    <!-- TODO: add risotto.jpg, then swap the placeholder for:
+                    <img src="risotto.jpg" alt="Risotto ai Funghi" loading="lazy"> -->
+                    <div class="recipe-image" aria-hidden="true"><span class="recipe-image-placeholder">🍄</span></div>
                     <div class="recipe-content">
                         <h3>Risotto ai Funghi</h3>
                         <p class="recipe-description">A creamy, umami-rich risotto where technique and ingredient quality shine. This is about letting the pan tell you where you are in the journey.</p>
                         <div class="recipe-meta">
-                            <span>🕐 30-40 min</span>
-                            <span>👥 1-2 servings</span>
+                            <span><span aria-hidden="true">🕐</span> 30-40 min</span>
+                            <span><span aria-hidden="true">👥</span> 1-2 servings</span>
                         </div>
                         <a href="risotto-ai-funghi.html" class="recipe-link">View Recipe →</a>
                     </div>
@@ -110,13 +116,14 @@
         </div>
     </section>
 
+    <!-- TODO: uncomment once there are musings to list
     <section id="musings" class="section musings-section">
         <div class="container">
             <h2>Food Musings</h2>
             <p class="section-description">Thoughts on techniques, ingredients, and the occasional kitchen disaster.</p>
 
             <div class="musings-list">
-                <!-- <article class="musing">
+                <article class="musing">
                     <div class="musing-date">December 2024</div>
                     <h3>On the Maillard Reaction and Patience</h3>
                     <p>I've been thinking about how we rush the Maillard reaction. We crank up the heat because we're hungry, because we think higher temperature equals faster cooking. But that beautiful browning—the one that makes food taste like something more than the sum of its ingredients—it needs time...</p>
@@ -135,14 +142,16 @@
                     <h3>The Best Kitchen Tool I Own (It's a $3 Bench Scraper)</h3>
                     <p>Everyone asks about my fancy knife or my stand mixer, but honestly? The most-used tool in my kitchen cost three dollars at a restaurant supply store. It's a bench scraper, and it's changed how I cook...</p>
                     <a href="musing-bench-scraper.html" class="read-more">Read more →</a>
-                </article> -->
+                </article>
             </div>
         </div>
     </section>
+    -->
+    </main>
 
     <footer class="cooking-footer">
         <div class="container">
-            <p style="font-style: italic; font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 1rem;">"No recipe is wrong, but somehow your mother's version is always best."</p>
+            <p class="footer-quote">"No recipe is wrong, but somehow your mother's version is always best."</p>
             <p>These recipes are shared with love and the understanding that cooking is personal. Adjust, experiment, make them your own!</p>
             <p><a href="index.html">Back to academic stuff</a></p>
         </div>
