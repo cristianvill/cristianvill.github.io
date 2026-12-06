@@ -382,6 +382,7 @@ def generate_html(recipe_data, slug):
             <div class="nav-brand"><a href="index.html">Cristian Villatoro</a></div>
             <ul class="nav-menu">
                 <li><a href="cooking.html">← Back to Cooking</a></li>
+                <li><a href="index.html" class="research-link">Research</a></li>
             </ul>
         </div>
     </nav>

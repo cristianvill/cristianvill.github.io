@@ -163,6 +163,12 @@ body {
     font-weight: 600 !important;
 }
 
+/* The mirror image on the cooking side: a jade link back to the research side */
+.research-link {
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+}
+
 /* Hero Section */
 .hero {
     /* Jade banner, mirroring the clay one on the cooking side.
@@ -251,6 +257,15 @@ body {
 
 .about-text a:hover {
     color: var(--cooking-primary);
+}
+
+/* Links into the cooking section take the cooking side's clay, like the Cooking nav link */
+.about-text a.to-cooking {
+    color: var(--cooking-primary);
+}
+
+.about-text a.to-cooking:hover {
+    color: var(--cooking-accent);
 }
 
 /* Sections */
