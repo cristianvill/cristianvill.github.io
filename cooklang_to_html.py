@@ -369,7 +369,7 @@ def generate_html(recipe_data, slug):
     <meta property="og:description" content="{esc(intro)}">
     <meta property="og:url" content="{url}">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-cooking.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
 {json_ld}

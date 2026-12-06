@@ -546,6 +546,7 @@ footer {
 }
 
 .recipe-card {
+    position: relative;
     background-color: white;
     border-radius: 12px;
     overflow: hidden;
@@ -682,8 +683,27 @@ footer {
     transition: color 0.3s ease;
 }
 
-.recipe-link:hover {
+.recipe-link:hover,
+.recipe-card:hover .recipe-link {
     color: var(--cooking-accent);
+}
+
+/* The whole card is clickable: the link's ::after stretches over the card,
+   so there is still only one link per card for keyboards and screen readers. */
+.recipe-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+}
+
+.recipe-card:has(.recipe-link:focus-visible) {
+    outline: 3px solid var(--cooking-accent);
+    outline-offset: 3px;
+}
+
+.recipe-card .recipe-link:focus-visible {
+    outline: none;
 }
 
 /* Musings Section */
