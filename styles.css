@@ -339,6 +339,12 @@ body {
     margin-bottom: 0.5rem;
 }
 
+.pub-summary {
+    color: var(--text-medium);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
 .pub-links {
     display: flex;
     gap: 1rem;
