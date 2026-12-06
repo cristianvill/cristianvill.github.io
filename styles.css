@@ -589,6 +589,77 @@ footer {
     margin-top: 0;
 }
 
+/* English name under a dish's original-language name */
+.recipe-english {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-top: -0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.recipe-header .recipe-english {
+    font-size: 1.15rem;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Recipe variants: buttons to switch between versions of one recipe (recipe-variants.js) */
+.variant-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.variant-switcher + .recipe-intro {
+    margin-top: 1.5rem;
+}
+
+/* Name of an option group, e.g. "Wine", before its buttons */
+.variant-group-label {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+}
+
+.variant-btn {
+    padding: 0.4rem 1rem;
+    background-color: white;
+    border: 2px solid var(--cooking-secondary);
+    border-radius: 25px;
+    color: var(--cooking-dark);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.variant-btn:hover {
+    border-color: var(--cooking-primary);
+}
+
+.variant-btn[aria-pressed="true"] {
+    background-color: var(--cooking-primary);
+    border-color: var(--cooking-primary);
+    color: white;
+}
+
+/* Without the script, each version-specific line says which version it belongs to */
+.variant-label {
+    color: var(--text-light);
+    font-size: 0.85em;
+    font-style: italic;
+}
+
+.variants-ready .variant-label {
+    display: none;
+}
+
 .recipe-description {
     color: var(--text-medium);
     margin-bottom: 1rem;
@@ -784,9 +855,59 @@ footer {
 }
 
 .ingredients-list li {
-    padding: 0.75rem;
+    padding: 0.45rem 0.5rem;
     border-bottom: 1px solid var(--border-color);
     color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* Ingredients and equipment side by side on wide screens */
+.recipe-materials {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+    margin: 3rem 0;
+}
+
+/* Line drawing before each piece of equipment (icons from images/tools.svg).
+   The icons draw in currentColor, so this color sets them. */
+.tool-icon {
+    flex: 0 0 auto;
+    width: 1.35em;
+    height: 1.35em;
+    margin-right: 0.6em;
+    color: var(--cooking-primary);
+}
+
+/* Keep wrapped equipment names aligned with the text, not under the icon */
+.recipe-equipment .ingredients-list li {
+    display: flex;
+    align-items: flex-start;
+}
+
+.recipe-materials .recipe-section {
+    margin: 0;
+}
+
+.recipe-materials h2 {
+    font-size: 1.4rem;
+}
+
+@media (max-width: 640px) {
+    .recipe-materials {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Equipment names are short: two columns instead of a long single list */
+    .recipe-equipment .ingredients-list {
+        columns: 2;
+        column-gap: 1.5rem;
+    }
+
+    .recipe-equipment .ingredients-list li {
+        break-inside: avoid;
+    }
 }
 
 .ingredients-list li:hover {
