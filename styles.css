@@ -8,13 +8,16 @@
 :root {
     /* Palette: jade and clay.
        Jade for the academic side, clay (terracotta) for the cooking side,
-       ochre for decoration only, warm ink on warm paper instead of gray on white.
-       Ochre and the light clay are below 3:1 on paper: never use them for text. */
+       warm ink on warm paper instead of gray on white.
+       Each side borrows the other's main color for its secondary accents, as the tab icons do:
+       clay accents on the jade research side, jade accents on the clay cooking side.
+       The light clay is below 3:1 on paper: never use it for text. */
 
     /* Main site */
     --primary-color: #1f6f63;   /* jade: links, tags, subheadings */
-    --primary-dark: #174f47;    /* jade hover */
-    --secondary-color: #c9962c; /* ochre: underlines, borders, bullets */
+    --primary-dark: #174f47;    /* jade hover, banner gradient end */
+    --primary-deep: #16302b;    /* deep jade: footer, mirrors --cooking-dark */
+    --secondary-color: #b5523a; /* clay: underlines, borders, bullets (secondary accents) */
     --text-dark: #2b2622;       /* ink */
     --text-medium: #4a433d;
     --text-light: #6b625a;
@@ -24,7 +27,8 @@
 
     /* Cooking section */
     --cooking-primary: #b5523a;   /* clay: links, step numbers, active buttons */
-    --cooking-secondary: #e2a37f; /* light clay: borders, image placeholders */
+    --cooking-secondary: #1f6f63; /* jade: borders, underlines (secondary accents) */
+    --cooking-tint: #e2a37f;      /* light clay: image placeholders, links on the dark footer */
     --cooking-accent: #9e4126;    /* deep clay: hover */
     --cooking-bg: #fbf4ec;
     --cooking-dark: #3d2a22;
@@ -161,8 +165,19 @@ body {
 
 /* Hero Section */
 .hero {
+    /* Jade banner, mirroring the clay one on the cooking side.
+       White text stays above WCAG AA 4.5:1 across the gradient. */
     padding: 4rem 0;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.hero a:focus-visible {
+    outline-color: white;
+}
+
+.section.about {
+    padding-bottom: 0;
 }
 
 .hero-content {
@@ -170,7 +185,6 @@ body {
     grid-template-columns: 2fr 1fr;
     gap: 3rem;
     align-items: center;
-    margin-bottom: 2rem;
 }
 
 /* Without a photo, let the text use the full width */
@@ -180,18 +194,18 @@ body {
 
 .hero-text h1 {
     font-size: 2.5rem;
-    color: var(--text-dark);
+    color: white;
     margin-bottom: 0.5rem;
 }
 
 .subtitle {
     font-size: 1.25rem;
-    color: var(--text-medium);
+    color: rgba(255,255,255,0.92);
     margin-bottom: 0.5rem;
 }
 
 .affiliation {
-    color: var(--text-light);
+    color: rgba(255,255,255,0.82);
     margin-bottom: 1.5rem;
 }
 
@@ -202,14 +216,15 @@ body {
 }
 
 .contact-links a {
-    color: var(--primary-color);
+    color: white;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
 }
 
 .contact-links a:hover {
-    color: var(--primary-dark);
+    color: white;
+    text-decoration: underline;
 }
 
 .hero-image img {
@@ -250,6 +265,10 @@ body {
     padding-bottom: 0.5rem;
     border-bottom: 3px solid var(--secondary-color);
     display: inline-block;
+}
+
+.cooking-page .section h2 {
+    border-bottom-color: var(--cooking-secondary);
 }
 
 .section h3 {
@@ -448,10 +467,10 @@ body {
 
 /* Footer */
 footer {
-    background-color: var(--bg-light);
+    background-color: var(--primary-deep);
     padding: 2rem 0;
     text-align: center;
-    color: var(--text-light);
+    color: rgba(255,255,255,0.8);
     margin-top: 4rem;
 }
 
@@ -568,7 +587,7 @@ footer {
 .recipe-image {
     width: 100%;
     height: 220px;
-    background-color: var(--cooking-secondary);
+    background-color: var(--cooking-tint);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -795,7 +814,7 @@ footer {
 }
 
 .cooking-footer a {
-    color: var(--cooking-secondary);
+    color: var(--cooking-tint);
     text-decoration: none;
 }
 
